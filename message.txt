@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>天気ョヒントサイト</title>
+
+<style>
+body{
+    margin:0;
+    background:#29cbe4;
+    color:white;
+    font-family:sans-serif;
+}
+
+header{
+    padding:18px 20px;
+    text-align:center;
+    font-size:25px;
+    font-weight:bold;
+    letter-spacing:4px;
+    border-bottom:3px solid #91e4ff;
+}
+
+.container{
+    max-width:720px;
+    margin:auto;
+    padding:20px;
+}
+
+/* カード全体 */
+.カード{
+    background:#1a1a1a;
+    border:3px solid #ffb92c;
+    border-radius:18px;
+    margin-bottom:22px;
+    overflow:hidden;
+}
+
+/* メインボタン */
+.メインボタン{
+    width:100%;
+    background:#ffc60c;
+    border:none;
+    color:white;
+    padding:14px;
+    font-size:24px;
+    font-weight:bold;
+    text-align:left;
+    cursor:pointer;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* 線 */
+.セクションエリア{
+    display:none;
+    border-top:3px solid #ffb92c;
+}
+
+/* ヒントボタン */
+.ヒントボタン{
+    width:100%;
+    background:#60b4f9;
+    border:none;
+    border-top:2px solid #179edc;
+    color:white;
+    padding:7px 22px;
+    font-size:16px;
+    text-align:left;
+    cursor:pointer;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* 右寄せ用ヒントボタン */
+.右ヒントボタン{
+    width:100%;
+    margin-left:auto;
+    border-top:none;
+}
+
+/* ネストヒント用 */
+.ネストヒント{
+    padding:0 !important;
+    border-top:none !important;
+    background:#ffed9b !important;
+}
+
+/* 右ヒント用の線 */
+.右ヒント枠{
+    margin-left:40px;
+    border-top:2px solid #179edc;
+}
+
+/* 右寄せ用ヒント内容 */
+.右ヒント内容{
+    margin-left:40px;
+}
+
+/* 矢印 */
+.矢印{
+    font-size:20px;
+    transition:0.2s;
+}
+
+/* 開いた時の矢印 */
+.open .矢印{
+    transform:rotate(90deg);
+}
+
+/* ヒント内容 */
+.ヒント内容{
+    display:none;
+    padding:7px;
+    background:#ffffff;
+    border-top:2px solid #179edc;
+    line-height:1.9;
+    color:#295b98;
+}
+
+/* 常に表示するヒント */
+.固定ヒント{
+    display:block;
+}
+
+/* ヘッダー画像 */
+.ヘッダー画像{
+    width:120px;
+    height:60px;
+
+    vertical-align:middle;
+
+    margin-right:3px;
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <img src="天気ョロゴ.png" class="ヘッダー画像">
+    ヒントサイト
+</header>
+
+<div class="container">
+
+<!-- 調査の進め方 -->
+<div class="カード">
+
+    <button class="メインボタン" onclick="toggleSection(this, 'nazo1')">
+        <span>調査の進め方</span>
+        <span class="矢印">▶</span>
+    </button>
+
+    <div class="セクションエリア" id="nazo1">
+
+        <button class="ヒントボタン" onclick="toggleSection(this, 'hint1')">
+            <span>何をしたら良いか</span>
+            <span class="矢印">▶</span>
+        </button>
+
+        <div class="ヒント内容" id="hint1">
+            投稿と手元の地図と見比べて、その地点にある物を推測して謎を解きましょう。
+        </div>
+
+    <button class="ヒントボタン" onclick="toggleSection(this, 'hint2')">
+        <span>投稿を見る方法</span>
+        <span class="矢印">▶</span>
+     </button>
+
+        <div class="ヒント内容 ネストヒント" id="hint2">
+
+    <div class="ヒント内容 固定ヒント">
+        トーク画面の左上の三本線の一個左を押すと、VOOM投稿を見ることができます。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint2_1')">
+
+            <span>それでも見られない</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint2_1">
+        国・地域による利用制限、一時的なバグなどの原因によって、VOOM投稿が
+        見られない場合があります。<br>
+        その場合は、「投稿1」〜「投稿6」をLINEに送信してください。<br>
+        同じ投稿を見ることができます。
+    </div>
+
+</div>
+</div>
+</div>
+
+<!-- 調査の謎 -->
+<div class="カード">
+
+    <button class="メインボタン" onclick="toggleSection(this, 'nazo2')">
+        <span>調査の謎</span>
+        <span class="矢印">▶</span>
+    </button>
+
+    <div class="セクションエリア" id="nazo2">
+
+     <button class="ヒントボタン" onclick="toggleSection(this, 'hint3')">
+        <span>地点A</span>
+        <span class="矢印">▶</span>
+    </button>
+
+        <div class="ヒント内容 ネストヒント" id="hint3">
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint3_1')">
+
+            <span>A-1</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint3_1">
+        投稿②の1枚目がA地点と一致しているようです。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint3_2')">
+
+            <span>A-2</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+     <div class="ヒント内容 右ヒント内容" id="hint3_2">
+        投稿にある、「郵便物を出してきた」という文と、謎にある「入れる」という言葉に着目して、
+        とある赤い物を連想してみましょう。
+    </div>
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint3_3')">
+
+            <span>A-3</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+     <div class="ヒント内容 右ヒント内容" id="hint3_3">
+        A地点にある物は、”ポスト”です。<br>
+        ポストの側面にある一文字はカタカナです。ポストの見た目を想像してみましょう。<br>
+        「入れる物」はポストに入れる物を指しています。
+
+    </div>
+
+        </div>
+
+         <button class="ヒントボタン" onclick="toggleSection(this, 'hint4')">
+        <span>地点B</span>
+        <span class="矢印">▶</span>
+    </button>
+
+        <div class="ヒント内容 ネストヒント" id="hint4">
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint4_1')">
+
+            <span>B-1</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint4_1">
+        投稿①がB地点と一致しているようです。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint4_2')">
+
+            <span>B-2</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint4_2">
+        謎と投稿の写真を見比べ、空欄に文字を当てはめましょう。
+    </div>
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint4_3')">
+
+            <span>B-3</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint4_3">
+        写真に写っている場所の、壁にある物と地面にある物を埋めましょう。<br>
+        水色の空欄の4文字は共通しているようです。
+    </div>
+
+    </div>
+
+        <button class="ヒントボタン" onclick="toggleSection(this, 'hint5')">
+        <span>地点C</span>
+        <span class="矢印">▶</span>
+    </button>
+
+        <div class="ヒント内容 ネストヒント" id="hint5">
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint5_1')">
+
+            <span>C-1</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint5_1">
+        投稿③の3つ目に着目してみましょう。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint5_2')">
+
+            <span>C-2</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint5_2">
+        画像にあるP地点から南に突き当たりに行くと、C地点の場所になります。<br>
+        つまりC地点にはパーキングがあるようです。
+    </div>
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint5_3')">
+
+            <span>C-3</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint5_3">
+        緑と赤の四角にはそれぞれ漢字一字が入ります。<br>
+        黄色の矢印は切り替わることを表していそうです。<br>
+        それを踏まえてパーキングにある物を考えてみましょう。
+    </div>
+    
+
+    </div>
+
+        <button class="ヒントボタン" onclick="toggleSection(this, 'hint6')">
+        <span>地点D</span>
+        <span class="矢印">▶</span>
+    </button>
+
+        <div class="ヒント内容 ネストヒント" id="hint6">
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint6_1')">
+
+            <span>D-1</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint6_1">
+        投稿⑤の3つ目に着目してみましょう。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint6_2')">
+
+            <span>D-2</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint6_2">
+        調査地点Iに北向きで行くことを考えると、途中の公園の角のT字路にはD地点があります。<br>
+        つまりD地点には信号があるようです。
+    </div>
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint6_3')">
+
+            <span>D-3</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint6_3">
+        信号機には3つの色があります。<br>
+        その色を信号機に並んだ向きと同じように入れられないでしょうか。<br>
+        「使われている物」は信号機に使われている物を指しています。
+    </div>
+
+     </div>
+        <button class="ヒントボタン" onclick="toggleSection(this, 'hint7')">
+        <span>地点E</span>
+        <span class="矢印">▶</span>
+    </button>
+
+        <div class="ヒント内容 ネストヒント" id="hint7">
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint7_1')">
+
+            <span>E-1</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint7_1">
+        投稿②の2枚目がE地点と一致しているようです。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint7_2')">
+
+            <span>E-2</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint7_2">
+        おにぎりとお茶を買うことができる場所を推測してみましょう。<br>
+        推測できたら、その場所の名称を写真のすぐ下の空欄に埋めましょう。<br>
+        場所の名称はカタカナ4文字です。
+
+    </div>
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint7_3')">
+
+            <span>E-3</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint7_3">
+        E地点にある物は、”コンビニ”です。<br>
+        「コンビ」と「ニ」に分けて、1つ足した時の名称をそれぞれ考えましょう。
+
+    </div>
+    </div>
+    
+    <button class="ヒントボタン" onclick="toggleSection(this, 'hint8')">
+        <span>地点F</span>
+        <span class="矢印">▶</span>
+    </button>
+
+        <div class="ヒント内容 ネストヒント" id="hint8">
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint8_1')">
+
+            <span>F-1</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint8_1">
+        投稿⑤の1枚目がF地点と一致しているようです。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint8_2')">
+
+            <span>F-2</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint8_2">
+        下を覗きこめて、百円玉が落ちていてもおかしくない物を考えましょう。<br>
+        とある直方体の物が連想できます。<br>
+        謎にある2つの空欄には、どちらにもその直方体の物の名称が当てはまるようです。
+    </div>
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint8_3')">
+
+            <span>F-3</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint8_3">
+        F地点にある物は、”自販機”です。<br>
+        一つ前のヒントも参考に空欄を埋めてみましょう。<br>
+        水色の空欄2つは同じ文字が入ります。
+    </div>
+
+    </div>
+    
+        <button class="ヒントボタン" onclick="toggleSection(this, 'hint9')">
+        <span>調査まとめ</span>
+        <span class="矢印">▶</span>
+    </button>
+
+        <div class="ヒント内容 ネストヒント" id="hint9">
+
+        <div class="右ヒント枠">
+
+    <button class="ヒントボタン 右ヒントボタン"onclick="toggleSection(this, 'hint9_1')">
+
+            <span>まとめ1</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint9_1">
+        投稿④の画像を利用し、各地点の天気を特定しましょう。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint9_2')">
+
+            <span>まとめ2</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint9_2">
+        天気記号がわからない場合は、検索を利用しましょう。
+    </div>
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint9_3')">
+
+            <span>まとめ3</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint9_3">
+        Aから「み」Bから「ほう」Cから「う」Dから「ぐ」Eから「ん」Fから「どば」が拾えます。<br>
+        その8文字をアナグラムすると、「ほ」から始まる単語になります。
+    </div>
+
+</div>
+</div>
+</div>
+
+<!-- 調査終了後-->
+<div class="カード">
+
+    <button class="メインボタン" onclick="toggleSection(this, 'nazo3')">
+        <span>調査終了後</span>
+        <span class="矢印">▶</span>
+    </button>
+
+    <div class="セクションエリア" id="nazo3">
+
+    <button class="ヒントボタン" onclick="toggleSection(this, 'hint10')">
+        <span>何をしたら良いか</span>
+        <span class="矢印">▶</span>
+     </button>
+
+        <div class="ヒント内容 ネストヒント" id="hint10">
+
+    <div class="ヒント内容 固定ヒント">
+        黒い画像をタップしてみましょう。<br>
+        Xのリンクに飛ばされます。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint10_1')">
+
+            <span>Xにログインできない場合</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint10_1">
+        Xのリンクに飛ぶと、<br>
+        ⚠︎⚠︎⚠︎⚠︎⚠︎エラーが発生しました⚠︎⚠︎⚠︎⚠︎⚠︎<br>
+        このポストは投稿せずに、LINEに戻って「エラー発生」と送信してください<br>
+        と表示されます。
+    </div>
+    </div>
+
+    <button class="ヒントボタン" onclick="toggleSection(this, 'hint11')">
+        <span>エラーピンク</span>
+        <span class="矢印">▶</span>
+    </button>
+
+        <div class="ヒント内容 ネストヒント" id="hint11">
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint11_1')">
+
+            <span>ピンク1</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint11_1">
+        エラーの発生場所と投稿の地点を見比べて、エラーコードを導きましょう。<br>
+        見るべき投稿は、投稿③に二つ、投稿⑤、投稿⑥にそれぞれ一つあります。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint11_2')">
+
+            <span>ピンク2</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint11_2">
+        投稿③の2つ目と3つ目、投稿⑤の2つ目、投稿⑥の2つ目に着目してみましょう。
+    </div>
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint11_3')">
+
+            <span>ピンク3</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint11_3">
+        投稿⑤の2つ目から、1つの地点のアルファベットが確定できます。<br>
+        投稿⑥の2つ目と投稿③の2つ目を組み合わせると、2つの地点のアルファベットが確定できます。<br>
+        その後、投稿③の2つ目と3つ目で、あと1つが確定できます。
+    </div>
+    </div>
+
+    <button class="ヒントボタン" onclick="toggleSection(this, 'hint12')">
+        <span>エラーイエロー</span>
+        <span class="矢印">▶</span>
+    </button>
+
+        <div class="ヒント内容 ネストヒント" id="hint12">
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint12_1')">
+
+            <span>イエロー1</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint12_1">
+        エラーの発生場所と投稿の地点を見比べて、エラーコードを導きましょう。<br>
+        見るべき投稿は、投稿③に一つ、投稿⑥に二つあります。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint12_2')">
+
+            <span>イエロー2</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint12_2">
+        投稿③の1つ目、投稿⑥の1つ目と3つ目に着目してみましょう。
+    </div>
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint12_3')">
+
+            <span>イエロー3</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint12_3">
+        各投稿から、一つずつ地点を確定することができます。
+    </div>
+    </div>
+
+    <button class="ヒントボタン" onclick="toggleSection(this, 'hint13')">
+        <span>エラーグリーン</span>
+        <span class="矢印">▶</span>
+    </button>
+
+        <div class="ヒント内容 ネストヒント" id="hint13">
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint13_1')">
+
+            <span>グリーン1</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint13_1">
+        エラーの発生場所と投稿の地点を見比べて、エラーコードを導きましょう。<br>
+        見るべき投稿は、投稿③と投稿⑥に一つずつあります。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint13_2')">
+
+            <span>グリーン2</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint13_2">
+        投稿③の3つ目、投稿⑥の1つ目に着目してみましょう。
+    </div>
+
+        <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint13_3')">
+
+            <span>グリーン3</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+        </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint13_3">
+        各投稿から、二つずつ地点を確定することができます。
+    </div>
+    </div>
+
+    <button class="ヒントボタン" onclick="toggleSection(this, 'hint14')">
+        <span>エラーブルー</span>
+        <span class="矢印">▶</span>
+    </button>
+
+    <div class="ヒント内容 ネストヒント" id="hint14">
+
+
+    <button class="ヒントボタン"
+        onclick="toggleSection(this, 'hint14_1')">
+
+            <span>表を見たい</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    <div class="ヒント内容 ネストヒント" id="hint14_1">
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint14_1_1')">
+
+            <span>見る前1</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint14_1_1">
+        まずは表を見ることだけを考えましょう。<br>
+        表にかかっているエラーは青。天気のエラーも青。<br>
+        何か違和感を覚えないでしょうか。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint14_1_2')">
+
+            <span>見る前2</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint14_1_2">
+        天気のエラーには、詳しい名称が9つあり、画像も9つあるようです。<br>
+        今までの投稿から、どんな天気があったか確認してみましょう。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint14_1_3')">
+
+            <span>見る前3</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint14_1_3">
+        表にかかっているエラーと天気のエラーがどちらも青い理由がわかったら、その天気の地点二箇所と、表がある場所一箇所を合わせて文字を並べ替えましょう。<br>
+        表がある場所はアルファベット4文字です。
+    </div>
+    </div>
+
+    <button class="ヒントボタン"
+        onclick="toggleSection(this, 'hint14_2')">
+
+            <span>表を見た後</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+
+    <div class="ヒント内容 ネストヒント" id="hint14_2">
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint14_2_1')">
+
+            <span>見た後1</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint14_2_1">
+        表を見ると、地区のアルファベットと「ALL」という文字を並び替えてエラーを除去しているようです。
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint14_2_2')">
+
+            <span>見た後2</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint14_2_2">
+        天気のエラーはどこに発生しているのでしょうか。A地区だけではなかったはずです。<br>
+        A地区以外の投稿もよく確認しましょう。
+
+    </div>
+
+    <div class="右ヒント枠">
+
+        <button class="ヒントボタン 右ヒントボタン"
+        onclick="toggleSection(this, 'hint14_2_3')">
+
+            <span>見た後3</span>
+            <span class="矢印">▶</span>
+
+        </button>
+
+    </div>
+
+    <div class="ヒント内容 右ヒント内容" id="hint14_2_3">
+        投稿⑤の4つ目に着目してみましょう。
+    </div>
+
+    </div>
+
+</div>
+
+<script>
+function toggleSection(button, id){
+
+    const content = document.getElementById(id);
+
+    if(content.style.display === "block"){
+
+        /* 閉じる */
+        content.style.display = "none";
+        button.classList.remove("open");
+
+        /* 中のヒントも全部閉じる */
+        const openedHints = content.querySelectorAll('.ヒント内容:not(.固定ヒント), .セクションエリア');
+
+        openedHints.forEach(function(item){
+            item.style.display = "none";
+        });
+
+        /* 矢印も戻す */
+        const openedButtons = content.querySelectorAll('.open');
+
+        openedButtons.forEach(function(item){
+            item.classList.remove("open");
+        });
+
+    }else{
+
+        /* 開く */
+        content.style.display = "block";
+        button.classList.add("open");
+
+    }
+
+}
+</script>
+
+</body>
+</html>
